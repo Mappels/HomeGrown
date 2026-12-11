@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Grown Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <header class ="logo-azienda">
+        <img src="../../assets/img/logo.svg" alt="Logo Azienda Agricola Cattaneo">
+        <h1>Azienda Agricola Cattaneo</h1>
+        <p>Crema</p>
+    </header>
+
+    <!--Sezione ospiti-->
+    <main class="login-container">
+        <section class="guest-container">
+            <p class="sottotitolo">PERCORSO DIRETTO - SENZA PASSOWORD</p>
+            <h2>Vuoi ordinare subito la tua spesa?</h2>
+
+            <p>
+                Non serve creare una password. Compila la cassetta e lascia solo <strong>nome e recapito</strong> telefonico per il ritiro in azienda.
+            </p>
+
+            <a href = "prodotti.html" class="btn btn-ospite">ORDINA SENZA ACCOUNT →</a>
+        </section>
+
+    <!--Sezione login-->
+    <section class="login-form">
+        <h2>Hai già un account?</h2>
+
+        <form id="LoginForm">
+            <div class="form-group">
+                <label for="identificativo">INDIRIZZO EMAIL O TELEFONO</label>
+                <input type="text" id="identificativo" name="identificativo" autocomplete="username" placeholder="Inserisci l'email o il numero di telefono" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">PASSWORD</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Inserisci la password" required>
+            </div>
+
+            <div class="pulsanti">
+                <button type="submit" class="btn btn-accedi">ACCEDI</button>
+                <button type="button" class="btn btn-registrati">CREA UN ACCOUNT</a>
+            </div>
+        </form>
+    </section>
+    </main>
+
+    
+</body>
+</html>
