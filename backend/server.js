@@ -10,8 +10,14 @@ app.get('/', (req, res) => {
 
 //Eseguita quando qualcuno manda dei dati all'indirizzo "/api/login" (usato per il login)
 app.post('/api/login', (req, res) => {
-    console.log('Dati ricevuti: ', req.body);
-    res.send('Ho ricevuto i tuoi dati');        //manda la risposta a chi ha fatto la richiesta (il browser o curl)
+    const { identificativo, password} = req.body;       //prende i due calori dell'oggetto req.body, e li mette in due variabili
+
+    //Se manca l'identificativo o la password, risponde con il codice 400 (mancano dei dati) e un messaggio di errore
+    if(!identificativo || !password){
+        return res.status(400).json({ errore: 'Inserisci email o telefono e password.' });
+    }
+
+    res.json({ messaggio: 'Dati completi, ' + identificativo });
 });
 
 //Accende il server e lo mette in ascolto sulla porta 3000
