@@ -31,13 +31,15 @@ CREATE TABLE `ordine` (
   `id` int(11) NOT NULL,
   `codice` char(10) NOT NULL,
   `utente_id` int(11) DEFAULT NULL,
-  `ospite_nome` varchar(100) NOT NULL,
-  `ospite_email` varchar(150) NOT NULL,
-  `ospite_telefono` varchar(20) NOT NULL,
-  `note` text NOT NULL,
+  `ospite_nome` varchar(100) DEFAULT NULL,
+  `ospite_email` varchar(150) DEFAULT NULL,
+  `ospite_telefono` varchar(20) DEFAULT NULL,
+  `note` text DEFAULT NULL,
   `totale_stimato` decimal(8,2) NOT NULL,
-  `totale_finale` decimal(8,2) NOT NULL,
-  `creato_il/aggiornato_il` datetime NOT NULL
+  `totale_finale` decimal(8,2) DEFAULT NULL,
+  `creato_il` datetime NOT NULL DEFAULT current_timestamp()
+  `aggiornato_il` datetime NOT NULL DEFAULT current_timestamp() 
+ON UPDATE current_timestamp()
 ) ;
 
 -- --------------------------------------------------------
@@ -51,10 +53,10 @@ CREATE TABLE `prodotto` (
   `nome` varchar(120) NOT NULL,
   `categoria` varchar(120) NOT NULL,
   `descrizione` text NOT NULL,
-  `unità` enum('kg','pezzo','mazzo','confezione') NOT NULL,
+  `unita` enum('kg','pezzo','mazzo','confezione') NOT NULL,
   `prezzo` decimal(8,2) NOT NULL,
   `a_peso` tinyint(1) NOT NULL,
-  `disponibilità` decimal(8,2) NOT NULL,
+  `disponibilita` decimal(8,2) NOT NULL,
   `visibile` tinyint(4) NOT NULL,
   `immagine` varchar(255) NOT NULL,
   `aggiornato_il` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
@@ -70,9 +72,9 @@ CREATE TABLE `prodotto_ordine` (
   `id` int(11) NOT NULL,
   `ordine_id` int(11) NOT NULL,
   `prodotto_id` int(11) NOT NULL,
-  `quantità` decimal(8,2) NOT NULL,
+  `quantita` decimal(8,2) NOT NULL,
   `prezzo_unitario` decimal(8,2) NOT NULL,
-  `quantità_effettiva` decimal(8,2) NOT NULL
+  `quantità_effettiva` decimal(8,2) DEFAULT NULL
 ) ;
 
 -- --------------------------------------------------------
