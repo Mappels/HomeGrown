@@ -37,7 +37,7 @@ CREATE TABLE `ordine` (
   `note` text DEFAULT NULL,
   `totale_stimato` decimal(8,2) NOT NULL,
   `totale_finale` decimal(8,2) DEFAULT NULL,
-  `creato_il` datetime NOT NULL DEFAULT current_timestamp()
+  `creato_il` datetime NOT NULL DEFAULT current_timestamp(),
   `aggiornato_il` datetime NOT NULL DEFAULT current_timestamp() 
 ON UPDATE current_timestamp()
 ) ;
@@ -74,7 +74,7 @@ CREATE TABLE `prodotto_ordine` (
   `prodotto_id` int(11) NOT NULL,
   `quantita` decimal(8,2) NOT NULL,
   `prezzo_unitario` decimal(8,2) NOT NULL,
-  `quantità_effettiva` decimal(8,2) DEFAULT NULL
+  `quantita_effettiva` decimal(8,2) DEFAULT NULL
 ) ;
 
 -- --------------------------------------------------------
